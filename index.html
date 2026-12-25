@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ramp Rockets</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ramp Rockets">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+<main id="app">
+  <canvas id="view" aria-label="3D game view"></canvas>
+
+  <section id="menu" class="screen">
+    <div class="menu-head">
+      <div class="bar-top">
+        <div class="wallet" id="menu-wallet"><span class="coin"></span><span id="menu-coins" aria-label="Coins">0</span></div>
+        <div class="icons"><button class="icon-btn btn-daily" aria-label="Daily challenges and reward"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 14.6 2 2 4-4"/></svg></button><button class="icon-btn btn-profile" aria-label="Profile and achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button id="btn-board" class="icon-btn" aria-label="Leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 4 0 0 0 4 5M17 6h3a3 4 0 0 1-4 5M12 14v4M8 20h8"/></svg></button><button id="btn-settings" class="icon-btn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/></svg></button><button class="icon-btn btn-sound" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16.5 9l5 6M21.5 9l-5 6"/></svg></button></div>
+      </div>
+      <h1 class="logo" aria-label="Ramp Rockets"><span class="l1">Ramp</span><span class="l2">Rockets</span><svg viewBox="0 0 300 34" aria-hidden="true"><path class="trail" d="M2 12C40 12 52 31 86 31S168 17 232 9"/><path class="tip" d="M226 1l46 4-36 17z"/></svg></h1>
+      <p class="tagline">Rev it. Launch it. Land it.</p>
+    </div>
+    <div class="menu-bottom">
+      <button id="btn-level" class="event">
+        <span class="art" id="menu-art"></span>
+        <span class="event-text">
+          <b id="menu-level"></b>
+          <span id="menu-number"></span>
+          <span id="menu-missions"></span>
+        </span>
+        <span id="menu-stars"></span>
+        <span class="event-foot">
+          <span id="menu-tape"></span>
+          <span class="event-line"><span id="menu-goal"></span><span class="event-best">Best <b id="menu-best">0 m</b></span></span>
+        </span>
+        <span class="change">Change level</span>
+      </button>
+      <div id="weather-pick" class="segments" role="group" aria-label="Weather"><button id="wx-day">Day</button><button id="wx-night">Night</button><button id="wx-rain">Rain</button></div>
+      <p id="save-warn" hidden>This browser is blocking saves, so progress will reset when you close the game.</p>
+      <button id="btn-play" class="btn primary big"><span>Play</span><i class="chevrons" aria-hidden="true"></i></button>
+      <button id="btn-garage" class="btn dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5.500L21 9v12M7 21v-8h10v8M7 17h10" fill="none" stroke="currentColor" stroke-width="2.1"/></svg><span>Garage</span><small>Cars, upgrades and style</small></button>
+      <button id="btn-menu-home" class="btn dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Main menu</span></button>
+    </div>
+  </section>
+
+  <section id="home" class="screen">
+    <div class="menu-head">
+      <div class="bar-top">
+        <div class="wallet" id="home-wallet"><span class="coin"></span><span id="home-coins" aria-label="Coins">0</span></div>
+        <div class="icons"><button class="icon-btn btn-daily" aria-label="Daily challenges and reward"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 14.6 2 2 4-4"/></svg></button><button class="icon-btn btn-profile" aria-label="Profile and achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button id="btn-home-board" class="icon-btn" aria-label="Leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 4 0 0 0 4 5M17 6h3a3 4 0 0 1-4 5M12 14v4M8 20h8"/></svg></button><button id="btn-home-settings" class="icon-btn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/></svg></button><button class="icon-btn btn-sound" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16.5 9l5 6M21.5 9l-5 6"/></svg></button></div>
+      </div>
+      <h1 class="logo" aria-label="Ramp Rockets"><span class="l1">Ramp</span><span class="l2">Rockets</span><svg viewBox="0 0 300 34" aria-hidden="true"><path class="trail" d="M2 12C40 12 52 31 86 31S168 17 232 9"/><path class="tip" d="M226 1l46 4-36 17z"/></svg></h1>
+      <p class="tagline">Rev it. Launch it. Land it.</p>
+    </div>
+    <div class="menu-bottom">
+      <button id="btn-home-play" class="play-orb" aria-haspopup="dialog"><span class="po-ring"></span><span class="po-text">Play</span><i class="chevrons" aria-hidden="true"></i></button>
+      <div class="home-row"><button id="btn-home-garage" class="btn dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5.500L21 9v12M7 21v-8h10v8M7 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Garage</span></button></div>
+    </div>
+    <div id="modes" hidden role="dialog" aria-label="Choose a mode">
+      <div class="md-card">
+        <h2>Choose your game</h2>
+        <button id="mode-ramp" class="md-opt ramp"><span class="md-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M4 70h40l50-34 14 0" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 24l22 10-14 12" fill="#ff7a1f"/></svg></span><span class="md-text"><b>Ramp Rush</b><span>Launch your car off giant ramps. 12 levels, missions and upgrades.</span></span></button>
+        <button id="mode-race" class="md-opt race"><span class="md-art"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="14" y="14" width="30" height="30" rx="7" fill="#ffb03b" stroke="#fff" stroke-width="3"/><text x="29" y="37" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="Arial Black">?</text><path d="M62 62c10-28 32-36 48-24" fill="none" stroke="#35c4ff" stroke-width="6" stroke-linecap="round"/><path d="M70 44q20-22 42-6z" fill="#ff4a6e"/></svg></span><span class="md-text"><b>Grand Prix</b><span>Gadget races and real lap racing against seven rivals.</span></span></button>
+        <button id="mode-traffic" class="md-opt traffic"><span class="md-art"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 76 46 4M100 76 74 4" stroke="#8fa0c0" stroke-width="3"/><path d="M60 72v-8M60 52v-8M60 32v-8M60 12v-6" stroke="#f2f2ee" stroke-width="3"/><rect x="40" y="40" width="14" height="22" rx="4" fill="#ff5a3a"/><rect x="66" y="20" width="12" height="18" rx="3" fill="#cfd6e2"/><rect x="47" y="10" width="10" height="14" rx="3" fill="#6f8fd8"/></svg></span><span class="md-text"><b>Traffic</b><span>Weave through highway traffic flat out. Near misses build your multiplier.</span></span></button>
+        <button id="mode-close" class="btn dark"><span>Not now</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="levels" class="screen">
+    <div class="page-head">
+      <h2>Choose level</h2>
+      <div class="head-row"><p id="levels-stars"></p><div class="wallet"><span class="coin"></span><span id="levels-coins" aria-label="Coins">0</span></div></div>
+    </div>
+    <div id="level-list" class="interactive"></div>
+    <button id="btn-levels-back" class="btn dark">Back</button>
+  </section>
+
+  <section id="settings" class="screen">
+    <div class="page-head"><h2>Settings</h2></div>
+    <div id="settings-list" class="interactive">
+      <div class="setting column"><b id="lbl-input">Controls</b><span>Auto switches between keyboard and touch as you use them.</span><div class="segments" role="group" aria-labelledby="lbl-input"><button id="input-auto">Auto</button><button id="input-pc">Keyboard and mouse</button><button id="input-touch">Touch</button></div></div>
+      <div class="setting column pc-only keymap"><b>Keys</b>
+        <dl><dt>Ramp Rush</dt><dd><kbd>Space</kbd> hold to rev, release to launch, hold to boost</dd><dd><kbd>W</kbd><kbd>S</kbd> nose up / down</dd><dd><kbd>A</kbd><kbd>D</kbd> steer in the air</dd>
+        <dt>Races and Traffic</dt><dd><kbd>W</kbd> gas, <kbd>S</kbd> brake</dd><dd><kbd>A</kbd><kbd>D</kbd> steer</dd><dd><kbd>Space</kbd> drift, <kbd>E</kbd> use gadget</dd><dd>Drag the mouse in the City to look around</dd>
+        <dt>Everywhere</dt><dd><kbd>Esc</kbd> pause or go back, <kbd>R</kbd> restart a Ramp run</dd></dl></div>
+      <div class="setting"><div><b id="lbl-autodrift">Auto drift (Gadget Race)</b><span>The car drifts by itself in corners and the drift button is hidden. Turn off to drift by hand.</span></div><button id="set-autodrift" class="toggle" role="switch" aria-labelledby="lbl-autodrift">ON</button></div>
+      <div class="setting touch-only"><div><b id="lbl-tilt">Tilt driving</b><span>Raise the top of the phone for nose up, lower it for nose down. Lean left or right to steer.</span></div><button id="set-tilt" class="toggle" role="switch" aria-labelledby="lbl-tilt">OFF</button></div>
+      <div id="tilt-options" class="touch-only" hidden>
+        <div class="tilt-test"><div class="tilt-box" aria-hidden="true"><i id="tilt-dot"></i></div><div><p id="tilt-status" aria-live="polite"></p><button id="set-center" class="mini">Set center</button></div></div>
+        <div class="setting column"><b>Tilt sensitivity</b><div class="segments"><button id="set-sens-0">Low</button><button id="set-sens-1">Normal</button><button id="set-sens-2">High</button></div></div>
+        <div class="setting"><div><b id="lbl-invert">Reverse nose up and down</b><span>Swaps the forward and back tilt.</span></div><button id="set-invert" class="toggle" role="switch" aria-labelledby="lbl-invert">OFF</button></div>
+        <p class="tip">The way you hold the phone at launch counts as level. Turn off screen auto-rotate for the best feel.</p>
+      </div>
+      <div class="setting column touch-only"><b id="lbl-orient">Screen</b><span>Auto follows how you hold the phone. Portrait and Landscape lock it, where your browser or the app allows.</span><div class="segments" role="group" aria-labelledby="lbl-orient"><button id="orient-auto">Auto</button><button id="orient-portrait">Portrait</button><button id="orient-landscape">Landscape</button></div></div>
+      <div class="setting column touch-only"><b id="lbl-steer">Steering (races and traffic)</b><span>Joystick, two arrow buttons, or a steering wheel you turn with your finger.</span><div class="segments" role="group" aria-labelledby="lbl-steer"><button id="steer-stick">Joystick</button><button id="steer-arrows">Arrows</button><button id="steer-wheel">Wheel</button></div></div>
+      <div class="setting column touch-only" id="wheel-row"><b id="lbl-wdeg">Wheel rotation</b><span>How far the wheel turns from full left to full right.</span><div class="segments" role="group" aria-labelledby="lbl-wdeg"><button data-wdeg="180">180°</button><button data-wdeg="360">360°</button><button data-wdeg="540">540°</button><button data-wdeg="720">720°</button><button data-wdeg="900">900°</button></div></div>
+      <div class="setting column"><b id="lbl-gfx">Art style</b><div class="segments" role="group" aria-labelledby="lbl-gfx"><button id="gfx-anime">Anime</button><button id="gfx-cartoon">Cartoon</button><button id="gfx-realistic">Realistic</button></div><span>Anime has cel shading and ink lines. Cartoon is flat, bold and colourful. Realistic has true-to-life light, reflections and shadows.</span></div>
+      <div class="setting column"><b id="lbl-gfxq">Quality</b><div class="segments" role="group" aria-labelledby="lbl-gfxq"><button id="gfxq-auto">Auto</button><button id="gfxq-low">Low</button><button id="gfxq-medium">Medium</button><button id="gfxq-high">High</button></div><span>For the art style above. Low runs smoothly on any phone, High has every effect. Auto starts high and lowers it if your device struggles. <em id="gfx-now"></em></span></div>
+      <div class="setting" id="row-full"><div><b id="lbl-full">Full screen</b><span id="full-help">Opens full screen with your first tap.</span></div><button id="set-full" class="toggle" role="switch" aria-labelledby="lbl-full">ON</button></div>
+      <div class="setting"><div><b id="lbl-sound">Sound</b><span>Engines, crashes and crowd cheers.</span></div><button id="set-sound" class="toggle" role="switch" aria-labelledby="lbl-sound">ON</button></div>
+      <div class="setting"><div><b id="lbl-music">Music</b><span>Menu and driving tracks. Silent while Sound is off.</span></div><button id="set-music" class="toggle" role="switch" aria-labelledby="lbl-music">ON</button></div>
+      <div class="setting touch-only"><div><b id="lbl-vibrate">Vibration</b><span id="vibrate-help">Buzzes on crashes, hard landings and rewards.</span></div><button id="set-vibrate" class="toggle" role="switch" aria-labelledby="lbl-vibrate">ON</button></div>
+      <div class="setting"><div><b id="lbl-ghost">Ghost car</b><span>Race a see-through car that repeats your best jump.</span></div><button id="set-ghost" class="toggle" role="switch" aria-labelledby="lbl-ghost">ON</button></div>
+      <div class="setting"><div><b id="lbl-replays">Crash replays</b><span>Watch each wreck again in slow motion.</span></div><button id="set-replays" class="toggle" role="switch" aria-labelledby="lbl-replays">ON</button></div>
+      <div class="setting"><div><b>Tutorial</b><span>Practise launch, boost, steering and landing.</span></div><button id="set-tutorial" class="mini">Play it</button></div>
+    </div>
+    <button id="btn-settings-back" class="btn dark">Back</button>
+  </section>
+
+  <section id="garage" class="screen">
+    <div class="g-top">
+      <div class="hint"><b id="car-name"></b><span>Drag to rotate</span></div>
+      <div class="g-side">
+        <div class="wallet"><span class="coin"></span><span id="garage-coins" aria-label="Coins">0</span></div>
+        <button class="icon-btn btn-sound" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16.5 9l5 6M21.5 9l-5 6"/></svg></button>
+      </div>
+    </div>
+    <div id="shop">
+      <div class="tabs"><button id="tab-cars">Cars</button><button id="tab-upgrades">Upgrades</button><button id="tab-style">Style</button><button id="tab-paint">Paint</button></div>
+      <div id="shop-list"></div>
+      <div id="style-buy" hidden><div><b id="try-name"></b><span id="try-slot"></span></div><button id="btn-try-buy" class="buy"></button></div>
+      <div class="g-actions"><button id="btn-back" class="btn dark">Menu</button><button id="btn-garage-play" class="btn primary"><span>Play</span><i class="chevrons" aria-hidden="true"></i></button></div>
+    </div>
+  </section>
+
+  <section id="hud" class="screen" data-phase="ready">
+    <div class="fx-lines" aria-hidden="true"></div>
+    <div class="fx-bars" aria-hidden="true"></div>
+    <div class="hud-top">
+      <div class="hud-row">
+        <div class="wallet small"><span class="coin"></span><span id="hud-coins" aria-label="Coins">0</span></div>
+        <div class="icons">
+          <button id="btn-restart" class="icon-btn" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5"/></svg></button>
+          <button id="btn-home" class="icon-btn" aria-label="Main menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5.5 9.5V21h13V9.500"/></svg></button>
+          <button class="icon-btn btn-sound" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16.5 9l5 6M21.5 9l-5 6"/></svg></button>
+        </div>
+      </div>
+      <div class="hud-progress">
+        <div id="hud-tape"></div>
+        <div id="hud-best"></div>
+      </div>
+      <div class="hud-distance"><span id="hud-dist">0</span><small>m</small></div>
+      <ul id="hud-missions" aria-label="Missions for this level"></ul>
+      <button id="btn-skip">Skip</button>
+    </div>
+    <div id="combo" hidden><b id="combo-mult">×2</b><span>Combo</span><i><u id="combo-time"></u></i></div>
+    <div id="coach" hidden aria-live="polite"><b id="coach-title"></b><span id="coach-text"></span><div id="coach-dots" aria-hidden="true"></div><button id="btn-coach-skip">Skip tutorial</button></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div class="rev">
+      <div class="rev-head"><b id="power-num">0%</b><span>Perfect</span></div>
+      <div class="power"><div id="power-fill"></div></div>
+    </div>
+    <div class="launch"><b>Hold to rev</b><span>Release in the green zone to launch</span></div>
+    <p id="steer-hint" class="steer-hint"></p>
+    <div class="keys-hint pc-only" id="hud-keys" aria-hidden="true"><span class="k-ready"><kbd>Space</kbd> hold to rev, release in the green</span><span class="k-run"><kbd>Space</kbd> boost</span><span class="k-run"><kbd>W</kbd><kbd>S</kbd> nose</span><span class="k-run"><kbd>A</kbd><kbd>D</kbd> steer</span><span><kbd>R</kbd> restart</span></div>
+    <div class="gauge">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Speedometer">
+        <circle cx="100" cy="100" r="96" class="g-face"/>
+        <path class="g-track" d="M43.4 156.6A80 80 0 1 1 156.6 156.6"/>
+        <path id="speed-arc" class="g-speed" d="M43.4 156.6A80 80 0 1 1 156.6 156.6" pathLength="100"/>
+        <g id="gauge-ticks"></g>
+        <g id="needle" transform="rotate(-135 100 100)"><path d="M98.200 40L100 14l1.800 26z"/></g>
+        <text id="kmh" x="100" y="110">0</text>
+        <text class="g-unit" x="100" y="131">km/h</text>
+        <path class="g-fuel-track" d="M56.600 170.9A83 83 0 0 0 143.400 170.9" pathLength="100"/>
+        <path id="fuel" class="g-fuel" d="M56.600 170.9A83 83 0 0 0 143.400 170.9" pathLength="100"/>
+        <text class="g-label" x="100" y="164">Boost</text>
+      </svg>
+    </div>
+    <div class="controls">
+      <div class="pitch">
+        <button class="ctl" data-ctl="up"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><span>Nose up</span></button>
+        <button class="ctl" data-ctl="down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><span>Nose down</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="replay" class="screen">
+    <button id="btn-replay-skip" aria-label="Skip the replay"><span class="replay-title">Crash replay</span><span class="replay-hint">Tap to skip</span></button>
+  </section>
+
+  <section id="results" class="screen">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="res-title"></h2>
+        <div id="res-stars"></div>
+      </div>
+      <div class="jump" aria-hidden="true"><svg id="res-jump" viewBox="0 0 320 78"></svg></div>
+      <div id="res-dist"></div>
+      <p id="res-best"></p>
+      <div class="breakdown">
+        <ul id="res-lines"></ul>
+      </div>
+      <div class="total"><span>Coins earned<small>Balance <span id="res-balance"></span></small></span><b><span class="coin"></span><span id="res-total"></span></b></div>
+      <p id="res-note" hidden></p>
+      <div class="actions">
+        <button id="btn-next" class="btn primary" hidden><span>Next level</span><i class="chevrons" aria-hidden="true"></i></button>
+        <button id="btn-retry" class="btn go"><span>Restart</span></button>
+        <div class="pair"><button id="btn-res-garage" class="btn blue">Upgrade</button><button id="btn-res-menu" class="btn dark">Menu</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="board" class="screen">
+    <div class="page-head">
+      <h2>Leaderboard</h2>
+      <p id="board-note" aria-live="polite"></p>
+    </div>
+    <form id="board-name" class="interactive" hidden><label for="board-nick">Your name on the board</label><input id="board-nick" maxlength="16" autocomplete="off" placeholder="Driver"><button class="mini">Save</button></form>
+    <div id="board-actions" class="interactive"><button id="board-join" class="mini" type="button" hidden>Join the leaderboard</button><button id="board-leave" class="mini quiet" type="button" hidden>Remove my scores</button></div>
+    <div id="board-cats" class="interactive" role="tablist" aria-label="Mode"></div>
+    <div id="board-tabs" class="interactive" role="tablist" aria-label="Level"></div>
+    <ol id="board-list" class="interactive"></ol>
+    <button id="btn-board-back" class="btn dark">Back</button>
+  </section>
+
+  <section id="race" class="screen" data-page="hub">
+    <div class="rc-head"><button id="rc-back" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="rc-title">Race</h2><div class="rc-right"><button class="icon-btn btn-daily" aria-label="Daily challenges and reward"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 14.6 2 2 4-4"/></svg></button><div class="wallet"><span class="coin"></span><span id="rc-coins">0</span></div></div></div>
+    <div class="rc-panel"><div class="rc-body interactive" id="rc-body"></div></div>
+  </section>
+
+  <section id="racehud" class="screen"></section>
+  <div id="rc-results" class="rc-results" hidden></div>
+
+  <div id="flash" aria-hidden="true"></div>
+  <div id="loading" class="overlay"><div class="logo" aria-hidden="true"><span class="l1">Ramp</span><span class="l2">Rockets</span></div><div class="load-bar" aria-hidden="true"></div><p id="load-text">Building the track…</p></div>
+  <div id="nogl" class="overlay" hidden>This game needs WebGL. Open it in an up-to-date Chrome or Safari browser.</div>
+</main>
+<script src="lib/three.min.js" onerror="document.getElementById('load-text').textContent='Could not load the 3D engine. Check your connection and reload.'"></script>
+<script src="js/config.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/ghost.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/models.js"></script>
+<script src="js/surfaces.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/land.js"></script>
+<script src="js/skydata.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/post.js"></script>
+<script src="js/loft.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/carmodels.js"></script>
+<script src="js/cars1.js"></script>
+<script src="js/cars2.js"></script>
+<script src="js/cars3.js"></script>
+<script src="js/cars4.js"></script>
+<script src="js/cars5.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/themes2.js"></script>
+<script src="js/world2.js"></script>
+<script src="js/themes3.js"></script>
+<script src="js/racetrack.js"></script>
+<script src="js/racetracks.js"></script>
+<script src="js/racescenery.js"></script>
+<script src="js/racekart.js"></script>
+<script src="js/raceitems.js"></script>
+<script src="js/racechutes.js"></script>
+<script src="js/damage.js"></script>
+<script src="js/lapghost.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/career.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/tuning.js"></script>
+<script src="js/traffic.js"></script>
+<script src="js/race.js"></script>
+<script src="js/vehicle.js"></script>
+<script src="js/dohadata.js"></script>
+<script src="js/dohaplaces.js"></script>
+<script src="js/dohalandmarks.js"></script>
+<script src="js/dohatraffic.js"></script>
+<script src="js/cityfun.js"></script>
+<script src="js/dohaworld.js"></script>
+<script src="js/raceui.js"></script>
+<script src="js/world.js"></script>
+<script src="js/ghostview.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/enginesynth.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/music.js"></script>
+<script src="js/haptics.js"></script>
+<script src="js/tilt.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/gamepad.js"></script>
+<script src="js/art.js"></script>
+<script src="js/thumbs.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/board.js"></script>
+<script src="js/game.js"></script>
+<script src="js/offline.js"></script>
+</body>
+</html>
