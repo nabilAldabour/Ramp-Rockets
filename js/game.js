@@ -820,7 +820,7 @@
   });
   // Full screen from the first tap, and again from any button if the player has dropped out of it.
   document.addEventListener('click', e => {
-    if (!save.fullscreen || !G.Screen.touch) return;
+    if (!save.fullscreen || !G.Screen.touch || e.target.closest('[data-i=install]')) return;   // the install dialog needs that tap
     if (e.target.closest('button') || garageScreen()) G.Screen.enter();
   });
   app.addEventListener('contextmenu', e => e.preventDefault());

@@ -1,5 +1,5 @@
 // Offline play. Written by a build script; the version changes whenever any file does.
-const CACHE = 'ramp-rockets-d93afb5aa9d4';
+const CACHE = 'ramp-rockets-9b247ebdbc11';
 const ART = 'ramp-rockets-art-63603b83afac';
 const FILES = [
  "fonts/fonts.css",
@@ -39,6 +39,7 @@ const FILES = [
  "js/ghost.js",
  "js/ghostview.js",
  "js/haptics.js",
+ "js/install.js",
  "js/land.js",
  "js/lapghost.js",
  "js/levels.js",

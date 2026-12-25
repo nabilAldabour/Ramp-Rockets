@@ -106,6 +106,7 @@
       <div class="setting column touch-only" id="wheel-row"><b id="lbl-wdeg">Wheel rotation</b><span>How far the wheel turns from full left to full right.</span><div class="segments" role="group" aria-labelledby="lbl-wdeg"><button data-wdeg="180">180°</button><button data-wdeg="360">360°</button><button data-wdeg="540">540°</button><button data-wdeg="720">720°</button><button data-wdeg="900">900°</button></div></div>
       <div class="setting column"><b id="lbl-gfx">Art style</b><div class="segments" role="group" aria-labelledby="lbl-gfx"><button id="gfx-anime">Anime</button><button id="gfx-cartoon">Cartoon</button><button id="gfx-realistic">Realistic</button></div><span>Anime has cel shading and ink lines. Cartoon is flat, bold and colourful. Realistic has true-to-life light, reflections and shadows.</span></div>
       <div class="setting column"><b id="lbl-gfxq">Quality</b><div class="segments" role="group" aria-labelledby="lbl-gfxq"><button id="gfxq-auto">Auto</button><button id="gfxq-low">Low</button><button id="gfxq-medium">Medium</button><button id="gfxq-high">High</button></div><span>For the art style above. Low runs smoothly on any phone, High has every effect. Auto starts high and lowers it if your device struggles. <em id="gfx-now"></em></span></div>
+      <div class="setting" id="row-install" hidden><div><b>Install the game</b><span>Put it on your home screen. It opens full screen and plays offline.</span></div><button id="set-install" class="mini">Install</button></div>
       <div class="setting" id="row-full"><div><b id="lbl-full">Full screen</b><span id="full-help">Opens full screen with your first tap.</span></div><button id="set-full" class="toggle" role="switch" aria-labelledby="lbl-full">ON</button></div>
       <div class="setting"><div><b id="lbl-sound">Sound</b><span>Engines, crashes and crowd cheers.</span></div><button id="set-sound" class="toggle" role="switch" aria-labelledby="lbl-sound">ON</button></div>
       <div class="setting"><div><b id="lbl-music">Music</b><span>Menu and driving tracks. Silent while Sound is off.</span></div><button id="set-music" class="toggle" role="switch" aria-labelledby="lbl-music">ON</button></div>
@@ -294,6 +295,7 @@
 <script src="js/haptics.js"></script>
 <script src="js/tilt.js"></script>
 <script src="js/fullscreen.js"></script>
+<script src="js/install.js"></script>
 <script src="js/platform.js"></script>
 <script src="js/gamepad.js"></script>
 <script src="js/art.js"></script>

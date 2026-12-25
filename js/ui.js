@@ -350,6 +350,7 @@
       if (!G.Haptics.supported) $('vibrate-help').textContent = 'This browser cannot vibrate. iPhones do not offer it to web games.';
       // Nothing to switch once installed. Where the browser has no full screen, explain the way in.
       $('row-full').hidden = G.Screen.installed;
+      if (G.Install) G.Install.refresh();
       $('set-full').hidden = !G.Screen.supported;
       if (!G.Screen.supported) $('full-help').textContent = 'This browser cannot switch it on. Open the Share menu, choose Add to Home Screen, then start the game from its icon.';
       [0, 1, 2].forEach(i => $('set-sens-' + i).classList.toggle('active', save.sensitivity === i));
