@@ -1,5 +1,5 @@
 // Offline play. Written by a build script; the version changes whenever any file does.
-const CACHE = 'ramp-rockets-9b247ebdbc11';
+const CACHE = 'ramp-rockets-25a40dafa339';
 const ART = 'ramp-rockets-art-63603b83afac';
 const FILES = [
  "fonts/fonts.css",

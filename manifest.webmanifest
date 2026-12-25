@@ -2,7 +2,7 @@
   "name": "Ramp Rockets",
   "short_name": "Ramp Rockets",
   "description": "Rev it. Launch it. Land it.",
-  "id": "./",
+  "id": "ramp-rockets",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
